@@ -33,6 +33,8 @@
         hls.loadSource(src);
         hls.attachMedia(vid);
         hls.on(Hls.Events.MANIFEST_PARSED, function () {
+          document.title = "HLS-MANIFEST-OK levels=" + (hls.levels ? hls.levels.length : 0);
+          vid.addEventListener("playing", function(){ document.title = "HLS-PLAYING t=" + Math.round(vid.currentTime*10)/10; });
           var p = vid.play();
           if (p && p.catch) p.catch(function () {});
         });
