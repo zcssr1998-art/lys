@@ -66,7 +66,7 @@
     document.addEventListener("DOMContentLoaded", function () {
       setTimeout(function () {
         var card = document.querySelector("#grid .item");
-        if (card) card.click();
+        if (card) { document.title = "SELFTEST-CLICK"; card.click(); setTimeout(function(){ document.title += " VIDEO=" + (document.getElementById("dVideo") ? "YES" : "NO"); }, 3000); }
       }, 800);
     });
   }
