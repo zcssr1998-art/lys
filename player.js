@@ -65,7 +65,7 @@
   if (location.search.indexOf("play=") >= 0) {
     document.addEventListener("DOMContentLoaded", function () {
       setTimeout(function () {
-        var card = document.querySelector("[onclick*='openDetail']");
+        var card = document.querySelector("#grid .item");
         if (card) card.click();
       }, 800);
     });
