@@ -1,0 +1,23 @@
+
+body { margin:0; background:#f7f8fa; font-family:"PingFang SC","Helvetica Neue",Arial,sans-serif; }
+.cat-bar { display:flex; overflow-x:auto; gap:4vw; padding:2.7vw 3.2vw; background:#fff;
+  position:sticky; top:0; z-index:99; -webkit-overflow-scrolling:touch; scrollbar-width:none; }
+.cat-bar::-webkit-scrollbar { display:none; }
+.cat-bar .cat { flex:0 0 auto; font-size:3.733vw; color:#696969; padding:1.3vw 0; cursor:pointer; white-space:nowrap; }
+.cat-bar .cat.active { font-weight:600; color:#70a7fd; }
+.sort-bar { display:flex; align-items:center; gap:4vw; padding:2.7vw 3.2vw; background:#f6f6f6; }
+.sort-bar .item { font-size:3.733vw; color:#9a9a9a; cursor:pointer; }
+.sort-bar .item.active { font-weight:600; color:#70a7fd; }
+.searchbox-replica { display:flex; align-items:center; gap:2vw; padding:2.7vw 3.2vw; background:#fff; }
+.searchbox-replica input { flex:1; border:none; outline:none; background:#f2f3f5; border-radius:4vw;
+  padding:2vw 3.2vw; font-size:3.467vw; color:#2a2a2a; }
+.detail-overlay { position:fixed; inset:0; z-index:2000; background:rgba(0,0,0,.85);
+  display:none; flex-direction:column; align-items:center; justify-content:center; color:#fff; }
+.detail-overlay.show { display:flex; }
+.detail-overlay .d-title { font-size:4.267vw; max-width:80vw; text-align:center; margin-bottom:4vw; }
+.detail-overlay .d-cover { width:60vw; border-radius:2.133vw; margin-bottom:4vw; }
+.detail-overlay .d-play { background:#70a7fd; color:#fff; border:none; border-radius:5.333vw;
+  padding:2.7vw 8vw; font-size:4vw; cursor:pointer; }
+.detail-overlay .d-close { position:absolute; top:4vw; right:4vw; color:#fff; font-size:6vw;
+  background:none; border:none; cursor:pointer; }
+.meta-row { display:flex; gap:2.7vw; padding:0 1.867vw 1.6vw; font-size:2.933vw; color:#999; }

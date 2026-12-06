@@ -4,39 +4,145 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
 <title>萝幼社^ · 全镜像</title>
-
-.search-overlay{position:fixed;inset:0;background:#fff;z-index:2000;display:none;flex-direction:column;}
-.search-overlay.open{display:flex;}
-.so-top{display:flex;gap:2vw;align-items:center;padding:3vw 4vw;border-bottom:1px solid #eee;}
-.so-input{flex:1;border:1px solid #ddd;border-radius:5vw;padding:2vw 3vw;font-size:14px;outline:none;}
-.so-close{color:#70a7fd;font-size:14px;background:none;border:none;}
-.so-body{flex:1;overflow-y:auto;padding:3vw 4vw;}
-.so-chips{display:flex;flex-wrap:wrap;gap:2vw;margin:2vw 0 4vw;}
-.so-chip{padding:1.5vw 3vw;background:#f0f4f9;border-radius:4vw;font-size:12px;color:#333;}
-.so-chip.hot{background:#e8f1ff;color:#70a7fd;}
-.so-sec{font-size:12px;color:#999;margin:3vw 0 1vw;}
-.mine-wrap{padding:4vw;}
-.mine-card{background:#fff;border-radius:3vw;padding:5vw 4vw;margin-bottom:3vw;box-shadow:0 1px 4px rgba(0,0,0,.06);}
-.mine-uid{font-size:16px;font-weight:600;color:#252526;}
-.mine-row{display:flex;justify-content:space-between;padding:2.5vw 0;border-bottom:1px solid #f5f5f5;font-size:13px;color:#555;}
-.mine-row b{color:#70a7fd;font-weight:600;}
-.comm-row{display:flex;gap:3vw;padding:3vw 0;border-bottom:1px solid #f2f2f2;align-items:center;}
-.comm-cov{width:26vw;height:17vw;object-fit:cover;border-radius:1.5vw;flex-shrink:0;background:#eee;}
-.comm-tit{font-size:13px;color:#252526;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;}
-.comm-meta{font-size:11px;color:#999;margin-top:1vw;}
-.load-more{display:block;margin:4vw auto;padding:2.5vw 8vw;background:#f0f4f9;border:none;border-radius:5vw;font-size:13px;color:#70a7fd;}
-.d-tags{display:flex;flex-wrap:wrap;gap:1.5vw;padding:0 4vw 2vw;}
-.d-tag{padding:1vw 2.5vw;background:#f0f4f9;border-radius:3vw;font-size:11px;color:#666;}
-.d-meta{padding:0 4vw 2vw;font-size:12px;color:#999;}
-.vlayout .img img{height:56vw !important;}
-.cat-bar{display:flex;gap:2vw;overflow-x:auto;padding:2vw 3vw;background:#fff;-webkit-overflow-scrolling:touch;}
-.cat-chip{flex-shrink:0;padding:1.5vw 3.5vw;background:#f0f4f9;border-radius:4vw;font-size:12px;color:#555;white-space:nowrap;}
-.cat-chip.on{background:#70a7fd;color:#fff;}
-.sort-bar{display:flex;gap:2vw;padding:1.5vw 3vw;background:#fff;border-top:1px solid #f5f5f5;}
-.sort-chip{padding:1.2vw 3vw;border-radius:4vw;font-size:12px;color:#888;background:#fafafa;}
-.sort-chip.on{color:#70a7fd;background:#e8f1ff;font-weight:600;}
-.searchbox-replica{padding:2.5vw 4vw;background:#fff;color:#999;font-size:13px;border-bottom:1px solid #f0f0f0;}
-
+<link rel="stylesheet" href="css/ActionBar-9463eb80.css">
+<link rel="stylesheet" href="css/ActivityCenter-e29641c4.css">
+<link rel="stylesheet" href="css/AddressForm-0b3f178c.css">
+<link rel="stylesheet" href="css/BankCardForm-a2cf04aa.css">
+<link rel="stylesheet" href="css/FixAd-06a914bc.css">
+<link rel="stylesheet" href="css/Gallery-337abb58.css">
+<link rel="stylesheet" href="css/GalleryCategory-0e23d0de.css">
+<link rel="stylesheet" href="css/GalleryVip-d0949ce6.css">
+<link rel="stylesheet" href="css/MainView-d03b46bc.css">
+<link rel="stylesheet" href="css/PostContent-6744343c.css">
+<link rel="stylesheet" href="css/PostDetailComments-55683e04.css">
+<link rel="stylesheet" href="css/PromoCard-c5b98389.css">
+<link rel="stylesheet" href="css/SelectLineDialog-590c91cd.css">
+<link rel="stylesheet" href="css/ShareAd-55f24624.css">
+<link rel="stylesheet" href="css/Splash-ec4f1dfb.css">
+<link rel="stylesheet" href="css/UsdtForm-940858fd.css">
+<link rel="stylesheet" href="css/UserTopic-552446f6.css">
+<link rel="stylesheet" href="css/UserTopic-5a29fe22.css">
+<link rel="stylesheet" href="css/WelfareTaskExchange-0c03d0a6.css">
+<link rel="stylesheet" href="css/accountcode-1606c690.css">
+<link rel="stylesheet" href="css/accountsafe-a728d531.css">
+<link rel="stylesheet" href="css/bindphone-275cc1b5.css">
+<link rel="stylesheet" href="css/center-d2642fe9.css">
+<link rel="stylesheet" href="css/chongzhi-d9f19dab.css">
+<link rel="stylesheet" href="css/comment-0e10339b.css">
+<link rel="stylesheet" href="css/detail-2ab39131.css">
+<link rel="stylesheet" href="css/detail-2cda2e7d.css">
+<link rel="stylesheet" href="css/detail-e8474d38.css">
+<link rel="stylesheet" href="css/forget-2e248052.css">
+<link rel="stylesheet" href="css/index-023afabd.css">
+<link rel="stylesheet" href="css/index-030f39a6.css">
+<link rel="stylesheet" href="css/index-04c629d6.css">
+<link rel="stylesheet" href="css/index-06e8b724.css">
+<link rel="stylesheet" href="css/index-157f1736.css">
+<link rel="stylesheet" href="css/index-18e3da8d.css">
+<link rel="stylesheet" href="css/index-1976370f.css">
+<link rel="stylesheet" href="css/index-19ef2fdd.css">
+<link rel="stylesheet" href="css/index-1c0f2c67.css">
+<link rel="stylesheet" href="css/index-1f42a03b.css">
+<link rel="stylesheet" href="css/index-1f6d48e3.css">
+<link rel="stylesheet" href="css/index-294ea0d5.css">
+<link rel="stylesheet" href="css/index-2db7ae53.css">
+<link rel="stylesheet" href="css/index-33d881db.css">
+<link rel="stylesheet" href="css/index-3ef0cc17.css">
+<link rel="stylesheet" href="css/index-42806726.css">
+<link rel="stylesheet" href="css/index-473cfe75.css">
+<link rel="stylesheet" href="css/index-492b6260.css">
+<link rel="stylesheet" href="css/index-6303d49c.css">
+<link rel="stylesheet" href="css/index-6804e916.css">
+<link rel="stylesheet" href="css/index-6de47be1.css">
+<link rel="stylesheet" href="css/index-75f42993.css">
+<link rel="stylesheet" href="css/index-7b3b15e1.css">
+<link rel="stylesheet" href="css/index-7bee8500.css">
+<link rel="stylesheet" href="css/index-7e0e0494.css">
+<link rel="stylesheet" href="css/index-7f3d1d77.css">
+<link rel="stylesheet" href="css/index-84b3cb2a.css">
+<link rel="stylesheet" href="css/index-85cec4fd.css">
+<link rel="stylesheet" href="css/index-882824c6.css">
+<link rel="stylesheet" href="css/index-893d7e20.css">
+<link rel="stylesheet" href="css/index-89e091d0.css">
+<link rel="stylesheet" href="css/index-8b5dff87.css">
+<link rel="stylesheet" href="css/index-8f18b0d9.css">
+<link rel="stylesheet" href="css/index-8f415f89.css">
+<link rel="stylesheet" href="css/index-8fc7d41f.css">
+<link rel="stylesheet" href="css/index-91c0a307.css">
+<link rel="stylesheet" href="css/index-96c0c2d8.css">
+<link rel="stylesheet" href="css/index-a3ce14cc.css">
+<link rel="stylesheet" href="css/index-a8f5012e.css">
+<link rel="stylesheet" href="css/index-ae65d14a.css">
+<link rel="stylesheet" href="css/index-afe98325.css">
+<link rel="stylesheet" href="css/index-b06a722b.css">
+<link rel="stylesheet" href="css/index-b0a742aa.css">
+<link rel="stylesheet" href="css/index-b4db7b62.css">
+<link rel="stylesheet" href="css/index-b52c545b.css">
+<link rel="stylesheet" href="css/index-b751ad3c.css">
+<link rel="stylesheet" href="css/index-be2c6cc1.css">
+<link rel="stylesheet" href="css/index-c0af58dd.css">
+<link rel="stylesheet" href="css/index-c17e9dfd.css">
+<link rel="stylesheet" href="css/index-c7532cd4.css">
+<link rel="stylesheet" href="css/index-c83e955a.css">
+<link rel="stylesheet" href="css/index-ca7989d2.css">
+<link rel="stylesheet" href="css/index-cb594190.css">
+<link rel="stylesheet" href="css/index-ccdc05b2.css">
+<link rel="stylesheet" href="css/index-cd56a27d.css">
+<link rel="stylesheet" href="css/index-cd757598.css">
+<link rel="stylesheet" href="css/index-cd8321df.css">
+<link rel="stylesheet" href="css/index-d34049a6.css">
+<link rel="stylesheet" href="css/index-d3c4841b.css">
+<link rel="stylesheet" href="css/index-d52f478e.css">
+<link rel="stylesheet" href="css/index-d61c8706.css">
+<link rel="stylesheet" href="css/index-d6c0819d.css">
+<link rel="stylesheet" href="css/index-d7204c0c.css">
+<link rel="stylesheet" href="css/index-dc5d428f.css">
+<link rel="stylesheet" href="css/index-de65d967.css">
+<link rel="stylesheet" href="css/index-ea4bc2cf.css">
+<link rel="stylesheet" href="css/index-f152a969.css">
+<link rel="stylesheet" href="css/index-f5d47fcd.css">
+<link rel="stylesheet" href="css/index-f741cf36.css">
+<link rel="stylesheet" href="css/index-fa851ba7.css">
+<link rel="stylesheet" href="css/index-fb0ec35f.css">
+<link rel="stylesheet" href="css/index-fec70197.css">
+<link rel="stylesheet" href="css/index-ffadf39d.css">
+<link rel="stylesheet" href="css/login-90adfadb.css">
+<link rel="stylesheet" href="css/more-268e1906.css">
+<link rel="stylesheet" href="css/myhome-cb8acb76.css">
+<link rel="stylesheet" href="css/order-feedce24.css">
+<link rel="stylesheet" href="css/pushdata-7e3deed4.css">
+<link rel="stylesheet" href="css/register-63a2c0e1.css">
+<link rel="stylesheet" href="css/result-8e037371.css">
+<link rel="stylesheet" href="css/search-0b8cf063.css">
+<link rel="stylesheet" href="css/shareyaoqing-f247d173.css">
+<link rel="stylesheet" href="css/tdel-fc0f63b6.css">
+<link rel="stylesheet" href="css/template-8e83b1b0.css">
+<link rel="stylesheet" href="css/vipcenter-f30c9e3d.css">
+<link rel="stylesheet" href="css/zuopin-312fa8fe.css">
+<style>
+body { margin:0; background:#f7f8fa; font-family:"PingFang SC","Helvetica Neue",Arial,sans-serif; }
+.cat-bar { display:flex; overflow-x:auto; gap:4vw; padding:2.7vw 3.2vw; background:#fff;
+  position:sticky; top:0; z-index:99; -webkit-overflow-scrolling:touch; scrollbar-width:none; }
+.cat-bar::-webkit-scrollbar { display:none; }
+.cat-bar .cat { flex:0 0 auto; font-size:3.733vw; color:#696969; padding:1.3vw 0; cursor:pointer; white-space:nowrap; }
+.cat-bar .cat.active { font-weight:600; color:#70a7fd; }
+.sort-bar { display:flex; align-items:center; gap:4vw; padding:2.7vw 3.2vw; background:#f6f6f6; }
+.sort-bar .item { font-size:3.733vw; color:#9a9a9a; cursor:pointer; }
+.sort-bar .item.active { font-weight:600; color:#70a7fd; }
+.searchbox-replica { display:flex; align-items:center; gap:2vw; padding:2.7vw 3.2vw; background:#fff; }
+.searchbox-replica input { flex:1; border:none; outline:none; background:#f2f3f5; border-radius:4vw;
+  padding:2vw 3.2vw; font-size:3.467vw; color:#2a2a2a; }
+.detail-overlay { position:fixed; inset:0; z-index:2000; background:rgba(0,0,0,.85);
+  display:none; flex-direction:column; align-items:center; justify-content:center; color:#fff; }
+.detail-overlay.show { display:flex; }
+.detail-overlay .d-title { font-size:4.267vw; max-width:80vw; text-align:center; margin-bottom:4vw; }
+.detail-overlay .d-cover { width:60vw; border-radius:2.133vw; margin-bottom:4vw; }
+.detail-overlay .d-play { background:#70a7fd; color:#fff; border:none; border-radius:5.333vw;
+  padding:2.7vw 8vw; font-size:4vw; cursor:pointer; }
+.detail-overlay .d-close { position:absolute; top:4vw; right:4vw; color:#fff; font-size:6vw;
+  background:none; border:none; cursor:pointer; }
+.meta-row { display:flex; gap:2.7vw; padding:0 1.867vw 1.6vw; font-size:2.933vw; color:#999; }
+</style>
 <style>
 .search-overlay{position:fixed;inset:0;background:#fff;z-index:2000;display:none;flex-direction:column;}
 .search-overlay.open{display:flex;}
@@ -392,6 +498,10 @@ document.getElementById("soClose").onclick = closeSearch;
 document.getElementById("soInput").onkeydown = (e) => { if (e.key === "Enter") doSearch(e.target.value); };
 
 renderCats(); renderSorts(); renderGrid();
+if (location.search.indexOf("play") >= 0) {
+  const c0 = document.querySelector("#grid .item");
+  if (c0) c0.click();
+}
 
 </script>
 </body>
