@@ -45,7 +45,10 @@
         '</div></div>' +
         '<div class="ctr">' +
           '<div class="line"><span class="tm" id="plCur">0:00</span>' +
-            '<input class="sk" id="plSk" type="range" min="0" max="1000" value="0" step="1">' +
+            '<div class="skwrap" id="plSkWrap">' +
+              '<div class="skpv" id="plSkPv"><canvas id="plSkCv" width="336" height="189"></canvas><span class="t" id="plSkPvT">0:00</span></div>' +
+              '<div class="sk" id="plSk"><div class="sk-b" id="plSkB"></div><div class="sk-p" id="plSkP"></div><div class="sk-d" id="plSkD"></div></div>' +
+            '</div>' +
             '<span class="tm" id="plDur">0:00</span></div>' +
           '<div class="btns">' +
             '<button id="plPrev" title="上一个">⏮ 上一个</button>' +
@@ -153,14 +156,89 @@
   }
   function savePos(v) { try { store("lys.pos", JSON.stringify({ id: v.i, t: v.t || "" })); } catch (e) {} }
 
-  function paintSk() {
-    var el = $("plSk"); if (!el) return;
-    var d = VID.duration || 0, cur = VID.currentTime || 0;
-    var pct = d ? Math.min(100, Math.max(0, cur / d * 100)) : 0, buf = pct;
-    try { if (VID.buffered && VID.buffered.length && d) buf = Math.min(100, Math.max(pct, VID.buffered.end(VID.buffered.length - 1) / d * 100)); } catch (e) {}
-    el.style.setProperty("--p", pct.toFixed(2) + "%");
-    el.style.setProperty("--b", buf.toFixed(2) + "%");
+  /* ---------- 进度条（自绘，无原生控件） ---------- */
+  function setBar(pct, buf) {
+    var pw = $("plSkP"), bw = $("plSkB"), dt = $("plSkD");
+    var a = Math.min(100, Math.max(0, pct)), b2 = Math.min(100, Math.max(a, buf));
+    if (pw) pw.style.width = a.toFixed(2) + "%";
+    if (bw) bw.style.width = b2.toFixed(2) + "%";
+    if (dt) dt.style.left = a.toFixed(2) + "%";
   }
+  function bufPct(dur) {
+    var buf = 0;
+    try {
+      if (VID.buffered && VID.buffered.length && dur) {
+        for (var i = 0; i < VID.buffered.length; i++) {
+          if (VID.buffered.start(i) <= (VID.currentTime || 0) + 0.3 && VID.buffered.end(i) >= (VID.currentTime || 0)) {
+            buf = VID.buffered.end(i) / dur * 100; break;
+          }
+        }
+        if (!buf) buf = VID.buffered.end(VID.buffered.length - 1) / dur * 100;
+      }
+    } catch (e) {}
+    return buf;
+  }
+  function paintSk() {
+    if (!$("plSk")) return;
+    if (OPT.seekDragging) return;
+    var dur = VID.duration || 0, cur = VID.currentTime || 0;
+    var pct = dur ? Math.min(100, Math.max(0, cur / dur * 100)) : 0;
+    setBar(pct, dur ? bufPct(dur) : pct);
+  }
+
+  /* ---------- 拖动预览：直接取自当前播放器画面 ---------- */
+  var PV = { idleT: 0, seekAt: 0, raf: 0, drawAt: 0 };
+
+  function pvPaint() {
+    var cv = $("plSkCv"), v = VID;
+    if (!cv || !v || !v.videoWidth) return false;
+    var ctx = cv.getContext("2d"), cw = cv.width, ch = cv.height;
+    var vw = v.videoWidth, vh = v.videoHeight, s2 = Math.max(cw / vw, ch / vh);
+    var ok = false;
+    try {
+      /* 不清空画布：解码未就绪时保留上一帧，避免拖动过程黑屏 */
+      ctx.drawImage(v, (cw - vw * s2) / 2, (ch - vh * s2) / 2, vw * s2, vh * s2);
+      /* 采样中心像素：全 0 说明解码帧还没到 */
+      var d = ctx.getImageData(cw >> 1, ch >> 1, 1, 1).data;
+      ok = d[3] > 0 && (d[0] + d[1] + d[2]) > 3;
+    } catch (e) { ok = false; }
+    return ok;
+  }
+  function pvDraw() {
+    var now = Date.now();
+    if (now - PV.drawAt < 70) return;
+    PV.drawAt = now;
+    if (pvPaint()) return;
+    /* 解码未就绪：短延迟重试几次，避免拖出空白缩略图 */
+    clearTimeout(PV.raf);
+    var tries = 0;
+    (function again() {
+      tries++;
+      PV.raf = setTimeout(function () {
+        if (!OPT.seekDragging) return;
+        if (pvPaint()) return;
+        if (tries < 8) again();
+      }, 90);
+    })();
+  }
+  function pvSeek(t) {
+    var now = Date.now();
+    if (now - PV.seekAt < 110) return;   /* 节流：拖动时最多每 110ms seek 一次 */
+    PV.seekAt = now;
+    try { VID.currentTime = t; } catch (e) {}
+  }
+  function pvStop() { clearTimeout(PV.idleT); }
+
+  function pvShow(pct) {
+    var box = $("plSkPv"), wrap = $("plSkWrap");
+    if (!box || !wrap) return;
+    box.classList.add("on");
+    var w = wrap.clientWidth, bw = 168;
+    var x = pct / 100 * w;
+    x = Math.max(bw / 2, Math.min(w - bw / 2, x));
+    box.style.left = x + "px";
+  }
+  function pvHide() { var b = $("plSkPv"); if (b) b.classList.remove("on"); }
   function syncBig() {
     var b = $("plBig"); if (!b) return;
     b.textContent = VID.paused ? "▶" : "❚❚";
@@ -218,6 +296,7 @@
     destroyHls();
     try { VID.removeAttribute("src"); VID.load(); } catch (e) {}
     SRC = v.s ? U(v.s) : "";
+    pvStop();
     if (!SRC) { spin(false); errShow("没有片源", "这条视频没有可用的播放地址。", false); return; }
     setSpd(SPD, true);
     useHls(SRC);
@@ -229,6 +308,7 @@
     try { VID.pause(); VID.removeAttribute("src"); VID.load(); } catch (e) {}
     document.body.style.overflow = "";
     spin(false);
+    pvStop();
   }
   function go(delta) {
     var n = IDX + delta;
@@ -273,19 +353,68 @@
       if (PL.classList.contains("hide-ctl")) showCtl(); else PL.classList.add("hide-ctl");
     });
 
-    /* 进度条 */
-    var sk = $("plSk");
-    sk.addEventListener("input", function () { OPT.seekDragging = true; });
-    sk.addEventListener("change", function () {
-      if (VID.duration) VID.currentTime = (Number(this.value) / 1000) * VID.duration;
-      OPT.seekDragging = false; showCtl();
+    /* 进度条：pointer 自由拖动，无原生控件 */
+    var skw = $("plSkWrap");
+    function skPct(e) {
+      var r = $("plSk").getBoundingClientRect();
+      var x = (e.clientX != null ? e.clientX : (e.touches && e.touches[0] ? e.touches[0].clientX : r.left)) - r.left;
+      return Math.min(100, Math.max(0, x / Math.max(1, r.width) * 100));
+    }
+    function skSeek(pct) {
+      var dur = VID.duration || 0;
+      if (!dur) return;
+      var t = pct / 100 * dur;
+      try { VID.currentTime = t; } catch (e) {}
+      $("plCur").textContent = fmtT(t);
+    }
+    function skPreview(pct) {
+      var dur = VID.duration || 0;
+      if (!dur) return;
+      var t = pct / 100 * dur;
+      setBar(pct, Math.max(pct, bufPct(dur)));
+      pvShow(pct);
+      var pt = $("plSkPvT"); if (pt) pt.textContent = fmtT(t);
+      $("plCur").textContent = fmtT(t);
+      pvSeek(t);          /* 拖到哪里立刻加载到哪里 */
+      pvDraw();           /* 立刻刷新预览画面 */
+    }
+    skw.addEventListener("pointerdown", function (e) {
+      if (!VID.duration) return;
+      e.preventDefault(); e.stopPropagation();
+      OPT.seekDragging = true;
+      skw.classList.add("drag");
+      try { var _cv = $("plSkCv"); if (_cv) _cv.getContext("2d").clearRect(0, 0, _cv.width, _cv.height); } catch (err2) {}
+      try { skw.setPointerCapture(e.pointerId); } catch (err) {}
+      clearTimeout(OPT.hideTimer);
+      showCtl();
+      var pct = skPct(e);
+      skPreview(pct);
+      if (VID.paused === false) { try { OPT.resume = true; VID.pause(); } catch (err) {} } else OPT.resume = false;
     });
-    sk.addEventListener("pointerup", function () { OPT.seekDragging = false; });
+    skw.addEventListener("pointermove", function (e) {
+      if (!OPT.seekDragging) return;
+      e.preventDefault();
+      skPreview(skPct(e));
+    });
+    function skEnd(e) {
+      if (!OPT.seekDragging) return;
+      OPT.seekDragging = false;
+      skw.classList.remove("drag");
+      pvHide();
+      if (e && e.clientX != null) skSeek(skPct(e));
+      showCtl();
+      if (OPT.resume) { var p = VID.play(); if (p && p.catch) p.catch(function () {}); }
+      pvDraw();
+    }
+    skw.addEventListener("pointerup", skEnd);
+    skw.addEventListener("pointercancel", skEnd);
+    skw.addEventListener("lostpointercapture", skEnd);
 
     /* 长按 2 倍速 */
     wrap.addEventListener("pointerdown", function (e) {
       if (e.target.closest("button") || e.target.closest(".ctr") || e.target.closest(".top") ||
-          e.target.closest(".infobox") || e.target.closest(".spdbox") || e.target.closest(".err")) return;
+          e.target.closest(".infobox") || e.target.closest(".spdbox") || e.target.closest(".err") ||
+          e.target.closest(".skwrap")) return;
       clearTimeout(OPT.holdT);
       OPT.holdT = setTimeout(function () {
         if (VID.paused) return;
@@ -314,10 +443,10 @@
       if (MODE === "native") resumeSeek();
     });
     VID.addEventListener("progress", paintSk);
+    VID.addEventListener("seeked", function () { if (OPT.seekDragging) { pvDraw(); showCtl(); } });
     VID.addEventListener("timeupdate", function () {
       if (OPT.seekDragging) return;
       $("plCur").textContent = fmtT(VID.currentTime);
-      if (VID.duration) $("plSk").value = String(Math.round(VID.currentTime / VID.duration * 1000));
       paintSk();
     });
     VID.addEventListener("ended", function () {

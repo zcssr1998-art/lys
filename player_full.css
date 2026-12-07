@@ -10,11 +10,6 @@
 #pl.hide-ctl .top,#pl.hide-ctl .ctr{opacity:0;pointer-events:none}
 #pl .line{display:flex;align-items:center;gap:8px}
 #pl .tm{font-size:11.5px;color:#e9e9f2;font-variant-numeric:tabular-nums;flex:none;min-width:40px;text-align:center;opacity:.9}
-#pl .sk{--p:0%;--b:0%;flex:1;-webkit-appearance:none;appearance:none;height:26px;background:transparent;outline:none;margin:0;touch-action:none}
-#pl .sk::-webkit-slider-runnable-track{height:4px;border-radius:3px;background:linear-gradient(90deg,#70a7fd 0 var(--p),rgba(255,255,255,.32) var(--p) var(--b),rgba(255,255,255,.13) var(--b))}
-#pl .sk::-webkit-slider-thumb{-webkit-appearance:none;width:14px;height:14px;border-radius:50%;background:#fff;margin-top:-5px;box-shadow:0 0 0 3px rgba(112,167,253,.5)}
-#pl .sk::-moz-range-track{height:4px;border-radius:3px;background:linear-gradient(90deg,#70a7fd 0 var(--p),rgba(255,255,255,.32) var(--p) var(--b),rgba(255,255,255,.13) var(--b))}
-#pl .sk::-moz-range-thumb{width:14px;height:14px;border:0;border-radius:50%;background:#fff}
 #pl .btns{display:flex;align-items:center;gap:7px;margin-top:6px}
 #pl .btns button{background:rgba(255,255,255,.12);border:0;color:#fff;font-size:12.5px;padding:8px 12px;border-radius:9px;white-space:nowrap;font-variant-numeric:tabular-nums}
 #pl .btns .spd{margin-left:auto;font-weight:600}
@@ -59,3 +54,21 @@
 #pl .err .a{display:flex;gap:8px}
 #pl .err .a button{flex:1;border:0;border-radius:9px;padding:10px 0;font-size:13px;background:#26262f;color:#fff}
 #pl .err .a button.p{background:#70a7fd;font-weight:600}
+
+/* ============ 自绘进度条（无原生控件） ============ */
+#pl .skwrap{position:relative;flex:1;height:26px;display:flex;align-items:center;touch-action:none;cursor:pointer;padding:0 1px}
+#pl .sk{position:relative;width:100%;height:4px;border-radius:3px;background:rgba(255,255,255,.13);overflow:visible}
+#pl .sk-b,#pl .sk-p{position:absolute;left:0;top:0;height:100%;border-radius:3px;pointer-events:none}
+#pl .sk-b{background:rgba(255,255,255,.32);width:0}
+#pl .sk-p{background:#70a7fd;width:0}
+#pl .sk-d{position:absolute;top:50%;left:0;width:13px;height:13px;margin:-6.5px 0 0 -6.5px;border-radius:50%;background:#fff;box-shadow:0 0 0 3px rgba(112,167,253,.45);pointer-events:none;transition:transform .12s,opacity .12s;opacity:0}
+#pl .skwrap:hover #pl .sk-d,#pl .skwrap.drag #pl .sk-d{opacity:1}
+#pl .skwrap.drag #pl .sk-d{transform:scale(1.12)}
+#pl .skpv{position:absolute;bottom:30px;left:0;width:168px;margin-left:-84px;border-radius:8px;overflow:hidden;background:#000;box-shadow:0 8px 24px rgba(0,0,0,.55);opacity:0;visibility:hidden;transform:translateY(4px) scale(.96);transition:opacity .14s,transform .14s,visibility .14s;pointer-events:none;z-index:9}
+#pl .skpv.on{opacity:1;visibility:visible;transform:translateY(0) scale(1)}
+#pl .skpv canvas{display:block;width:100%;height:auto;background:#111}
+#pl .skpv .t{display:block;text-align:center;font-size:11.5px;line-height:20px;color:#fff;background:rgba(0,0,0,.66);font-variant-numeric:tabular-nums}
+/* 全屏/宽屏下预览窗放大 */
+@media (min-width:900px){#pl .skpv{width:224px;margin-left:-112px;bottom:34px}#pl .skpv canvas{height:126px}}
+/* 隐藏原生 range 遗留样式 */
+#pl input.sk{display:none!important}

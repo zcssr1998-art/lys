@@ -1,0 +1,142 @@
+/* ============ lys 复刻站：响应式主题（手机 + 桌面 Web） ============ */
+/* 说明：源站 Vant 样式全部带 [data-v-xxx] 作用域，复刻页没有该属性，故在此重写无属性的等价规则 */
+
+*,*::before,*::after{box-sizing:border-box;}
+html,body{margin:0;padding:0;-webkit-text-size-adjust:100%;}
+body{background:#f5f6f8;font-family:-apple-system,BlinkMacSystemFont,'PingFang SC','Microsoft YaHei',sans-serif;color:#252526;}
+img{max-width:100%;}
+
+/* ---------- 内容容器 ---------- */
+#app{min-height:100vh;}
+.mainboxs{padding-bottom:calc(14vw + env(safe-area-inset-bottom,0px));}
+
+/* ---------- 底部一级菜单（手机） ---------- */
+.tab_wrapper{position:fixed;left:0;right:0;bottom:0;z-index:1001;height:auto;filter:none;}
+.van-tabbar{display:flex;width:100%;height:auto;background:#f0f4f9;padding-bottom:env(safe-area-inset-bottom,0px);}
+.van-tabbar-item{display:flex;flex:1;flex-direction:column;align-items:center;justify-content:center;padding:1.6vw 0 0.8vw;cursor:pointer;}
+.van-tabbar-item__icon{display:flex;align-items:center;justify-content:center;}
+.van-tabbar-item__image{display:block;height:5.333vw;width:auto;opacity:.55;}
+.van-tabbar-item--active .van-tabbar-item__image{opacity:1;}
+.van-tabbar-item__text{font-size:3.2vw;color:#8a8f99;line-height:1.4;}
+.van-tabbar-item--active .van-tabbar-item__text{color:#70a7fd;font-weight:600;}
+
+/* ---------- 卡片网格（手机：两列，与源站一致） ---------- */
+.msg_brwbox{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1.867vw;padding:1.867vw;}
+.msg_brwbox .item{display:flex;flex-direction:column;background:#fff;border-radius:1.6vw;overflow:hidden;text-decoration:none;}
+.msg_brwbox .item .img{width:100%;height:25.333vw;overflow:hidden;}
+.msg_brwbox .item .img img{width:100%;height:100%;object-fit:cover;display:block;}
+.msg_brwbox .item .imgbtm{position:absolute;left:0;right:0;bottom:0;display:flex;justify-content:space-between;padding:1.2vw 1.6vw;font-size:3.2vw;color:#fff;background:linear-gradient(to top,rgba(0,0,0,.55),transparent);}
+.msg_brwbox .item .content{padding:1.6vw 1.867vw 2vw;display:flex;flex-direction:column;}
+.msg_brwbox .item .tit{font-size:3.467vw;line-height:1.4;color:#252526;}
+.meta-row{display:flex;justify-content:space-between;gap:1vw;margin-top:.8vw;font-size:3.1vw;color:#9a9a9a;}
+.meta-row span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;}
+.vlayout .img{height:56vw !important;}
+
+/* 图集/社区/我的（手机） */
+.comm-row{display:flex;gap:3vw;padding:3vw;align-items:center;border-bottom:1px solid #f2f2f2;}
+.comm-cov{width:26vw;height:17vw;object-fit:cover;border-radius:1.5vw;flex-shrink:0;background:#eee;}
+.comm-tit{font-size:3.467vw;color:#252526;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;}
+.comm-meta{font-size:3.1vw;color:#999;margin-top:1vw;}
+.mine-wrap{padding:4vw;}
+.mine-card{background:#fff;border-radius:3vw;padding:5vw 4vw;margin-bottom:3vw;box-shadow:0 1px 4px rgba(0,0,0,.06);}
+.mine-uid{font-size:4.6vw;font-weight:600;color:#252526;}
+.mine-row{display:flex;justify-content:space-between;padding:2.5vw 0;border-bottom:1px solid #f5f5f5;font-size:3.5vw;color:#555;}
+.mine-row b{color:#70a7fd;font-weight:600;}
+
+/* ---------- 搜索浮层（手机） ---------- */
+.search-overlay{position:fixed;inset:0;background:#fff;z-index:2000;display:none;flex-direction:column;}
+.search-overlay.open{display:flex;}
+.so-top{display:flex;gap:2vw;align-items:center;padding:3vw 4vw;border-bottom:1px solid #eee;}
+.so-input{flex:1;border:1px solid #ddd;border-radius:5vw;padding:2vw 3.6vw;font-size:3.733vw;outline:none;}
+.so-close{color:#70a7fd;font-size:3.733vw;background:none;border:none;}
+.so-body{flex:1;overflow-y:auto;padding:3vw 4vw;}
+.so-chips{display:flex;flex-wrap:wrap;gap:2vw;margin:2vw 0 4vw;}
+.so-chip{padding:1.6vw 3.2vw;background:#f0f4f9;border-radius:4vw;font-size:3.2vw;color:#333;}
+.so-chip.hot{background:#e8f1ff;color:#70a7fd;}
+.so-sec{font-size:3.2vw;color:#999;margin:3vw 0 1vw;}
+
+/* ================= 桌面 Web（>=900px） ================= */
+@media (min-width:900px){
+  body{background:#eceef2;}
+  .mainboxs{max-width:1640px;min-height:100vh;margin:0 auto;padding:0 32px 48px 128px;background:#fff;}
+  #app{min-height:100vh;}
+
+  /* 一级菜单 → 左侧固定竖排 */
+  .tab_wrapper{top:0;left:max(0px,calc(50% - 820px));right:auto;bottom:0;width:104px;height:100vh;background:#fff;border-right:1px solid #eef0f3;}
+  .van-tabbar{flex-direction:column;height:100%;width:104px;padding:88px 0 24px;gap:4px;background:transparent;}
+  .van-tabbar-item{flex:none;padding:14px 0;border-radius:12px;margin:0 10px;width:84px;}
+  .van-tabbar-item:hover{background:#f4f7fb;}
+  .van-tabbar-item--active{background:#eaf2ff;}
+  .van-tabbar-item__image{height:26px;}
+  .van-tabbar-item__text{font-size:12.5px;margin-top:6px;}
+
+  /* 搜索条置顶 */
+  .searchbox-replica{position:sticky;top:0;z-index:60;padding:14px 4px;font-size:14.5px;color:#8a8f99;background:#fff;border-bottom:1px solid #eef0f3;cursor:pointer;}
+
+  /* 频道 + 排序 */
+  .cat-bar{gap:10px;padding:14px 4px 6px;background:#fff;}
+  .cat-chip{padding:8px 16px;font-size:13.5px;border-radius:18px;background:#f0f4f9;}
+  .sort-bar{gap:10px;padding:6px 4px 12px;background:#fff;border-top:0;}
+  .sort-chip{padding:6px 16px;font-size:13px;border-radius:16px;}
+
+  /* 卡片网格：自适应多列 */
+  .msg_brwbox{grid-template-columns:repeat(auto-fill,minmax(238px,1fr));gap:18px;padding:6px 0 24px;}
+  .msg_brwbox .item{border-radius:12px;border:1px solid #eef0f3;transition:box-shadow .18s,transform .18s;}
+  .msg_brwbox .item:hover{box-shadow:0 6px 20px rgba(20,40,80,.1);transform:translateY(-2px);}
+  .msg_brwbox .item .img{height:auto;aspect-ratio:16/10;}
+  .msg_brwbox .item .img img{height:100% !important;width:100%;}
+  .msg_brwbox .item .imgbtm{font-size:12.5px;padding:6px 10px;}
+  .msg_brwbox .item .content{padding:10px 12px 12px;}
+  .msg_brwbox .item .tit{font-size:13.5px;line-height:1.45;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;}
+  .meta-row{font-size:12px;margin-top:6px;color:#98a0ab;}
+  .vlayout .img{height:auto !important;aspect-ratio:3/4 !important;}
+
+  /* 图集/社区 */
+  .comm-row{gap:16px;padding:14px 4px;}
+  .comm-cov{width:168px;height:100px;border-radius:10px;}
+  .comm-tit{font-size:14.5px;}
+  .comm-meta{font-size:12.5px;margin-top:4px;}
+
+  /* 我的 */
+  .mine-wrap{padding:24px 0;display:grid;grid-template-columns:repeat(auto-fill,minmax(340px,1fr));gap:18px;align-items:start;}
+  .mine-card{border-radius:14px;padding:22px;margin:0;box-shadow:0 1px 3px rgba(0,0,0,.06);}
+  .mine-uid{font-size:19px;}
+  .mine-row{font-size:13.5px;padding:11px 0;}
+
+  /* 加载更多 */
+  .load-more{margin:8px auto 32px;padding:11px 40px;font-size:14px;border-radius:10px;background:#f0f4f9;border:0;color:#70a7fd;cursor:pointer;}
+
+  /* 搜索浮层（居中卡片式） */
+  .search-overlay{background:rgba(18,20,26,.42);align-items:center;justify-content:flex-start;padding-top:8vh;}
+  .search-overlay.open{display:flex;}
+  .so-top{width:min(880px,92vw);background:#fff;border-radius:14px;padding:16px 18px;gap:12px;border-bottom:0;box-shadow:0 20px 60px rgba(0,0,0,.22);}
+  .so-input{font-size:15.5px;padding:11px 20px;border-radius:24px;border:1px solid #e3e7ee;}
+  .so-input:focus{border-color:#70a7fd;}
+  .so-close{font-size:14px;padding:8px 12px;border-radius:8px;}
+  .so-close:hover{background:#f0f4f9;}
+  .so-body{width:min(880px,92vw);max-height:66vh;background:#fff;border-radius:14px;margin-top:12px;padding:18px 20px;overflow-y:auto;box-shadow:0 20px 60px rgba(0,0,0,.18);}
+  .so-chip{padding:7px 15px;font-size:13px;border-radius:16px;cursor:pointer;}
+  .so-chip:hover{background:#e8f1ff;color:#70a7fd;}
+  .so-chips{gap:9px;margin:10px 0 22px;}
+  .so-sec{font-size:13px;margin:6px 0 4px;}
+}
+
+/* ================= 超宽屏微调 ================= */
+@media (min-width:1500px){
+  .msg_brwbox{grid-template-columns:repeat(auto-fill,minmax(268px,1fr));}
+}
+
+/* ---------- 社区 / 我的：占满整行（避免被网格切成半列） ---------- */
+.msg_brwbox > .comm-row{grid-column:1/-1;display:flex;flex-wrap:nowrap;}
+.msg_brwbox > .mine-wrap{grid-column:1/-1;display:block;}
+.msg_brwbox > .vlayout{grid-column:1/-1;display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:1.867vw;}
+.msg_brwbox .comm-row .comm-txt{flex:1;min-width:0;display:flex;flex-direction:column;justify-content:center;}
+.msg_brwbox .comm-row .comm-tit{font-size:3.467vw;}
+.msg_brwbox .comm-row .comm-meta{font-size:3.1vw;}
+@media (min-width:900px){
+  .msg_brwbox > .comm-row{grid-column:1/-1;}
+  .msg_brwbox > .mine-wrap{grid-column:1/-1;display:grid;grid-template-columns:repeat(auto-fill,minmax(340px,1fr));gap:18px;}
+  .msg_brwbox .comm-row .comm-tit{font-size:14.5px;}
+  .msg_brwbox .comm-row .comm-meta{font-size:12.5px;}
+  .msg_brwbox > .vlayout{grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:18px;}
+}
