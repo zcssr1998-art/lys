@@ -67,7 +67,8 @@ img{max-width:100%;}
   .van-tabbar-item{flex:none;padding:14px 0;border-radius:12px;margin:0 10px;width:84px;}
   .van-tabbar-item:hover{background:#f4f7fb;}
   .van-tabbar-item--active{background:#eaf2ff;}
-  .van-tabbar-item__image{height:26px;}
+  .tab_wrapper .van-tabbar-item__image{height:26px !important;width:26px !important;max-height:26px !important;opacity:.8;}
+  .tab_wrapper .van-tabbar-item__icon{height:26px;overflow:hidden;}
   .van-tabbar-item__text{font-size:12.5px;margin-top:6px;}
 
   /* 搜索条置顶 */
