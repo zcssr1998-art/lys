@@ -164,6 +164,10 @@ body { margin:0; background:#f7f8fa; font-family:"PingFang SC","Helvetica Neue",
 .comm-tit{font-size:13px;color:#252526;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;}
 .comm-meta{font-size:11px;color:#999;margin-top:1vw;}
 .load-more{display:block;margin:4vw auto;padding:2.5vw 8vw;background:#f0f4f9;border:none;border-radius:5vw;font-size:13px;color:#70a7fd;}
+.pager-bar{display:none;gap:2vw;align-items:center;justify-content:center;padding:3vw 4vw 4vw;background:#fff;}
+.pager-btn{padding:2vw 5vw;background:#f0f4f9;border:none;border-radius:5vw;font-size:13px;color:#70a7fd;}
+.pager-btn[disabled]{color:#bbb;background:#f7f7f7;}
+.pager-info{font-size:12px;color:#888;}
 .d-tags{display:flex;flex-wrap:wrap;gap:1.5vw;padding:0 4vw 2vw;}
 .d-tag{padding:1vw 2.5vw;background:#f0f4f9;border-radius:3vw;font-size:11px;color:#666;}
 .d-meta{padding:0 4vw 2vw;font-size:12px;color:#999;}
@@ -188,7 +192,7 @@ body { margin:0; background:#f7f8fa; font-family:"PingFang SC","Helvetica Neue",
     <div id="grid" class="msg_brwbox"></div>
     <div class="tab_wrapper">
       <div id="navBar" class="van-tabbar">
-<div class="van-tabbar-item van-tabbar-item--active" data-view="home"><i class="van-tabbar-item__icon"><img class="van-tabbar-item__image" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABgAAAAYCAYAAADgdz34AAAACXBIWXMAAAsTAAALEwEAmpwYAAAAAXNSR0IArs4c6QAAAARnQU1BAACxjwv8YQUAAAAOdEVYdFNvZnR3YXJlAEZpZ21hnrGWYwAAAzNJREFUeAG1VbFuE0EQndm91Em+IPcHcU2ViIYGyYiGiiREQrQpKGiIoQSJBCgoY6CgQXH4AZI0lJD8gfkDVxSxd4c3M3fnOLEiQ5Szzrfem503773ZNdENXzxrYKsjZQxyKMQHP5/z1qzrZgK49eqslYZFT4SXshAlomNJdO+kw4NrA6y8lpWR0H5OsqjJ7c4AEepL5lWA9K9aH656efuNrDHLYWRajIEp4IfdWBWZlwIkU+n+C+DOW9mOJF3kRWLBTQIPGGOOOqcggUqA/Gp1Ru1/Arj7TnYiSycgK5JY5Z4cSZE92Fx983yMsdd6KdvTck140N6TBfpDOyKynohFMnGC6GZsZslwWfXPcm6MdSkhljAp3EGHvZgK8OCDlClQL2dpIVBNFIw561hBFADxuQEkEjGzyUF9DiFdgGxMAKzvSXk2pEO8L5N3Sp1cqkTGBI+6g0iBlBUuTsrIgdk7jU9QjbZxnx99luU0pAO8KOsqQJ90USMRWQJOedymQh5bg1xoYX32Mb1acKYDmFU6IXHnshHjHCwPq7hctQO8phGmVR5hn1CmpLqqRLpeX0INFLVbYHILPxfQGQ+xYkX5eZB9IAp7aeSLVQrtLEuKBfptRoGlC25md8Hjm0g8akze/ChdAK+5TGI4jaE6bnw5Z7B1EVd+eB3WIDlt/HhWdDVvUQMU2EhJC0eU9nktjmdQJhUzk0HcB2wWQzeplIl2GljNRWnyNu2km8Y1MVnYEbzPgqlxhKpPbCpzG88lA46VhNlBdJnkxJcAtGr2hNBBq3ajzVzI+mWTV+vY++9HxxLjPgi69oGdYfZ6pJjCwI1zMppbcBBZVWbg5I6fK+JAUXOo3xuImazSkYxjxxKh5FC3qEviOulCB5lYFVLFWAtJGmxZbDCiKRLF4E1vKiFK3dIDzuiomReu4IwlZN0jVVvrxtRTVqZIFCLNS+Wr0jTJshXlbCYJgKjrztXesPYwICtmcBlA6BRCtL15vEe50lW9ePxJvqfmrMGpa0cJm5rWg77hNPz38IxPx9Kfu55+lV3ELdsmSvbfS/W47sSc/KyxsyhVT2nGAzw6vSdjgBu//gL+SjAQGK4PpQAAAABJRU5ErkJggg==" alt=""></i><span class="van-tabbar-item__text">首页</span></div><div class="van-tabbar-item" data-view="anwang"><i class="van-tabbar-item__icon"><img class="van-tabbar-item__image" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABgAAAAYCAYAAADgdz34AAAACXBIWXMAAAsTAAALEwEAmpwYAAAAAXNSR0IArs4c6QAAAARnQU1BAACxjwv8YQUAAAAOdEVYdFNvZnR3YXJlAEZpZ21hnrGWYwAAAnNJREFUeAGtVUty00AQ7Z4ZS06xkW8gliShkE+As6EKuwrsE2BOEHOCJCcINyCcwHwq9jLmBDYkkKXFCdCG0seRmhnJMpKRbDlFL2ype/q9Vs/rGYSKNpySodW8LhCYIWezF/v6hyp5WGXReOqakcaGCGSlPgK86Bzor7flbiVQ4KThlXw012OKJAi0N70mOmX5DO4JnlRHfV33h5swNhKotpSBr4ygNfrhnZeFS1t0eeP2EfHdEmRCQO8Bwlmw4I4QYDIEU8ZP0gL8gB72mnv2Oo6AUmo8Xj7Z7cP60VrUVj/jW3dCEc7Vs1bDgfwbrMMUtkj1Xn5aqhgDSizyuPG3HnhVtKaQgGrUzbwaagYKCUSY9Rufr93WVgJVPSA7zvqE8Cworq6Vfec8n/cPgaq0SJZFiWotMsy3hai7rqgcgV7z3kKRLGXi+NY/yYJrWlA8HwSDbKtyMh199+awWfe2nN4JSkKZWbr5MjZp7yfKWxHkdP8fzA/0hjpCVnMQ95PADiPaeoBtMo5oybLPNeGpmTiNv2B55qj2OO2DeiORpWfsCq4m+dO3313B+TDFiglGN+6FnJRYEYJYcwGhdZ92xbl010eWqI5x7C5VhC/TRYsotGDBZ7C7Oc8OtRly9iR1RBENmDxPzJwiOHvaaWozuR/OLuhyfVJUBFbGZ7Dnj+QJKGWV+tJbizA50Krjw9fh9JeRLZYi+hi3yPfdnlyQtsWKNzmKvsAOxgVeCVG3MuBnncd7pzFBr9lwgsA9Wn6J/aC2kG3DnfaB3eFPdUeo/BRc+csvnGlgoRZNoZrFkiwKlF44aqMvr90zqGAo+Lws9gcmyPiMgOJhcAAAAABJRU5ErkJggg==" alt=""></i><span class="van-tabbar-item__text">暗网</span></div><div class="van-tabbar-item" data-view="shorts"><i class="van-tabbar-item__icon"><img class="van-tabbar-item__image" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABgAAAAYCAYAAADgdz34AAAACXBIWXMAAAsTAAALEwEAmpwYAAAAAXNSR0IArs4c6QAAAARnQU1BAACxjwv8YQUAAAAOdEVYdFNvZnR3YXJlAEZpZ21hnrGWYwAAA/hJREFUeAGlVTFvHEUUfm9md88WBeuSyktL44uERDrbokEU6ExFRc5IUObORYSocgGJCAXhiCYNkh0ahBC6NFCk8VFRcv4D+FIgucOpOHM78/jemw2JnTvHUk7am9nZ2e9775vvvWW65K89kNK50CHyqzHS4XjADy7zHl9m09XbUrHIMERqB2GJUTiK7B8O/PZLE2zsSjU7lQMRWgUuRSFSghBBJPE+k9tBNieL3ncXgb8DcK7pIHO86h2xd8KehR3e8h5zx12EOLwI40KCSDQEaJXAESuzOMfikXea60jr7c9ldxHGQone/Va6kGIvScKjmsJ9CnE8DTnkqCuKXCGHmyFKhUPXPa9Dqsl5nGwRQcbSCwgPhzt5uMOb5x5P9A+HP0ImfzIyJIl9LPXP48yVqKPaO17zSYKSFvxcnJV6Lgx47/na3D3zFrNW7CRwIWhfwklzSQqXlwiAlEQDefOL2cYLCT64J5XzrufMLfhDdGVG7XkE5Gk9BYIDtyyy3oUE3T0pfUEH6pzGLWZLAD33omblvHQV3OzrbG/nrS/POup8BrsArTzCVnDYUDRCzDvv35Obz4K3GIHYXpWnsWza2796+6lUZ2z60b4cwZaVWjMIfIFRIqFqhcyKxBNU9KgO0sH81aAtQ9eTlSU8qXLs+f0zt3mG4OPvpYvBfG+A2hZsVDJrEZJaRANoYGT7QrMvXbgHQzbllRFayP91kDm6hugmEmhbedUdulk1jOqUgGywjn1U1zWyyUySiLnnjCRgxBqo2s65b+plq4uBEfR/QEMjWkeEj7/bdiPUQTklKqfTRG7D6VMppwDStek/FlpaO83o+C5P3v5aSlbziVNjDEyinR9lHwF+qHpPPV05PqY2FNlTOWpcswB9kU4d0r2uz1RzaId7jIx1zIWvvPFa7Iq460FEvdsxFyHV95qqpeWa1paWaNwqWIocFwJsZcIt9I50ocAwLnld02fERSaUZ/T3X3d4jMJc0/Kxhhip5z4dwvNMK8CHLaFyRhs/fcLjlqfHBg6SVt6Q5MIGnhPbmq3bc17K+VCDRaBttA1y8C8wV9xXWzwBwSj53Q7VqrbI6ShFrmApE70U/Mm88IT1lEnh41jPTlsGa/1owDk9MIlOHW0Be2yFggj6qOjC0W/IAi8KYVQSWjJgoUYaSpE3xMtuhPNuWwcga4CDhz2+ZQR3t/hkmWkTN2i/NMlfoSrL6VDPwaLPSWXQM0mSKUnenFGukjEVQo9cFlTuRyjtwa8Af66Sn/3dGEp79q/8gW+vOkfMPYHUNZSco3Ohxlknv1x3K/NwFn5w7mzx+MbPcgvfZIuiubRramumGt2TQY4po/iOFuH8B0JH5EcuHmLPAAAAAElFTkSuQmCC" alt=""></i><span class="van-tabbar-item__text">短视频</span></div><div class="van-tabbar-item" data-view="galleries"><i class="van-tabbar-item__icon"><img class="van-tabbar-item__image" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABgAAAAYCAYAAADgdz34AAAACXBIWXMAAAsTAAALEwEAmpwYAAAAAXNSR0IArs4c6QAAAARnQU1BAACxjwv8YQUAAAAOdEVYdFNvZnR3YXJlAEZpZ21hnrGWYwAAAzVJREFUeAHdVT1vE0EQndm1pZThF+QaJJQmLuh9KUChwnR0dsoIREKBECBiW7SIBAoonVQgGgcaEE0cRAtx/kHyD9wFxb4d3sz6EpvISSQEBSft3e3Xe292Z98S/eWHJ3WkazId+rQsQrUsSJIJUQjcCUIb35/yJv0JwcKaJH2h7RBoBoCcZSQgoSCMQpQF2kPffLfBPTrncb83VADOjrY9S+IdsWMhh1HeE3sneSl5L20dX2rI9Gw9tC8/ltKFCLIi1QGaOMdk4IhRibzVWaxgFjOXrz6TVKMosOwVvfyYXZX6uQSeKTXQvKh6JSICsGhEnPfhf0XnoHVXI2SSxpUn/XQiQeWNKqcZD0QsA8UoMCjWIzBeSmpROJozUUJ7x2IKheooZmG0MoUygMJIDdnDJGDdXdYw8EVaCf7BCcV0vMkKTkG7JZ0Ywbsl3sfAns+VA9P+VbEniygq1Y22ZTowlZ6SkfG9iQSmlvklBptC50ymeAOOoEYyJMVYy6Sip5s2x/pD90yCqQKtY+CBgkMhRyJs8FBhXjxz5+vDeODQX4mZhlXKXPNMgo1F7uEEzxuJj6pO1BMNl68zcHRLx6fPpV5AYtgysjSRtvtjK0ITntuaUQh9QFSTICWc3h72uqtW8fFuVH79hVRxyNdhId1+n5rfHnGH/vUzMYJaS1IJVEWupoNASUB6ZjGCbnZIza3740txYYKVlkwfFqgNc0szYgl4ZQCHuZE5qqAtoI2osbXEtqHX1o5K7IpzX5ZPu+wYwcpbSY7gosBLsOa5c+oXborzFiSSGJkRbW7d4UWdu7AuOk8BFz+PRDeeRY5ayIhkaHBqauJjWnKsW+pS/Gr6Sq3yOjM/gm00UMqBZFvt/hTBg/dSA+DQ6ISiVedglppmdFbXPktfbXerFSzrp3u8g6zeQV8CQ2mdIoAbVqNDmrmZNQ7zn/U8RBswezhx0xjhJfczWBSY90HnY275xispjxEApKwA8BU6Jsr9heJ9YIpdvIDc0D7sS2yXDZZ3N18+ClSxNn012pIMoEx3SC1UgTGYM3XQEFNBQkwKEY53J4Bwm6pV60SzbbQeGLiqwr1C/8XzC2FcYhDoE6y0AAAAAElFTkSuQmCC" alt=""></i><span class="van-tabbar-item__text">图集</span></div><div class="van-tabbar-item" data-view="community"><i class="van-tabbar-item__icon"><img class="van-tabbar-item__image" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABgAAAAYCAYAAADgdz34AAAACXBIWXMAAAsTAAALEwEAmpwYAAAAAXNSR0IArs4c6QAAAARnQU1BAACxjwv8YQUAAAAOdEVYdFNvZnR3YXJlAEZpZ21hnrGWYwAAAr5JREFUeAGtVM1OU0EU/s7cS1i4oDyB15ho4sa+AfAE1p0LE0tC0B3FjTEaW98AVrpRVDSaGAMrlhJ37uwb2DewLkggzMzhO3NpQ0PpT+Ck0zszd+75zvnON0cwpVVbWvBReP75Y+DwAO3OhnQvOu8wrTk8Uug+VPfF4efsNSyMPj6l5QLJ+JUT0UwUmaB6pQAuOQcyp8I5hzaqDa1cHYBA3WkGBiRO5vwctq4OQKOY4zILDlEhZu3Oq/j31nOtXR7AlY57IKkWCQhFPqM7t19GvflC7/XO55jSHMlXyshqgJhSEg2JNq6ZCws/I2H+Uhm4ssBlJk52Mys234mpKmWT6dgMHrzRxaOIZlDcZcTzIcbXe2tZK5co0eKiM/PIJDZ9kHUCNrlLyWrVU8oXAtS3tHLksRMVC6Z5cBKZt55Nmc6VE/7LDBe/W9Lh7vKwQM8B0NE+06wav3SiGRIIleL6FBmarVgFeHjBCBsAWNnWZgh0LqVzy980marqYh/AomBBFanQo3Uy8JbR1svQWCwSTKAPBznWd1ddv5k5Vthow6mKRoZ/FuDJti5SCkVkVRMNEZ1PK3KOV8fQ001LFFKhwU8GQKcFyUgyo1CM+M1hH7jcJepUTinMJ6QoObZLr4lhI3hoj2fwlaQiI4dtwo8hqX/RZnP8S/3F6lpe/aF9ntKt8XJZqy57EtCdCMDn+MXvumWnTHWor34OjbOHH77TJvev07GUzU46e+vSHgUwkN/T79okRS0TiY+sM/XPX5vzNuW7GFWLENPdg6cYWO76j8fycWKAxo5WMo8/dFD0AAILyQfsWQ7trTvfVuUGxthAs9u4L12qbombnZwNLCPRNkhLGqmRJfLRRsASJrChEnj2VYvjHGukpWbZkA01Wrj+H0LcfL+ctTChjbuIaHxhd3So+EN03i6npjaVnQD65DOFytTQkgAAAABJRU5ErkJggg==" alt=""></i><span class="van-tabbar-item__text">社区</span></div><div class="van-tabbar-item" data-view="mine"><i class="van-tabbar-item__icon"><img class="van-tabbar-item__image" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABgAAAAYCAYAAADgdz34AAAACXBIWXMAAAsTAAALEwEAmpwYAAAAAXNSR0IArs4c6QAAAARnQU1BAACxjwv8YQUAAAAOdEVYdFNvZnR3YXJlAEZpZ21hnrGWYwAAA5dJREFUeAHVVc+LE0sQruqe5C0L7734F7w5vuMeH7xDZi+PdxFzFBU2IuJvsgoK4sHsaY8bFRFR2ZGF1YPo6tFTFkHx5IpXwfgXGFFRknSXX/XMJI6uAU9ih5merqruqq/qqw7Rrz54mvKfZYmN+MXqwLS7be4X8r/bErOj1sd3tNTrTOTbDTNN+Zul88Zwa1ilXV/Kq+Tb1sji7O+uQT+K4P8LsiCeEu+JRpidSCzCXax7I7y8N5BL4oX/ckKb3vuec/TWibn3cpk3pzrYeXHUFLKrzgthM6mTYh55Fg9PDt9Qk3NYk3AeSGbrOfnaSSlF1nBiLImxLBYapIcsQjCsa2EsKcplqteZoYuCLXQVir9GEJXgwMogyoDLsEwQQgYEUCJiwSr7Jq8OhYFAnSg63jZFzSsSf0JBfZ5z5FdhCw5j/Q4pCynSQyRL0TgtkzSiFl3sf/7xvWkX7AopkhlqIQVNpCfWtACIIEts8YJB8+FJw0jHUkgL9FGFG0/OGn56zjBMlywQQSzWUoI9rdk/qF5GsCqxU+YILSCaxIciI2Kw494x3rHzotTfOXpeFXmTR9uTEc87cXMjsncRNfsg53To3eaLdpSWipzu597aAU4RRS8vqhaQgWgjGFnqdE9yH+i6UYYwzsOrafGBSmwItXz42MGERfoIZQxCLWV0s3FJEqCfa1yWOcjvm1xPM7C1BZvAMDipWvpmmHLFvUYTCITp9Z0jle5MRD2I52lAvYojRdlXus4EZDbQc+LkOw4OowZH12S1Yk0d0YYNFUvdYGCoWa1SPZr1zY0sTVs2P8iS00CyR1GzXfh3WVaSttQmQWOcWJcVR9RyPuvMjJo0T0PqDw09K6g5qPIO/kB12NYeHOebuve/FUlBioWMrlm3e8ONx6f5/tjB4i2JB2AROKeGdTjhkQNThGoue0SbCI766Ic+DqzBpu80EKE/4bzmnTacpLiTNh+d4bSEoBjH1yVFoHk04VDSZgsz8WSNSJ3LqDmO3IUj9j88lSErRumqQLuLCxdEeKHaKEhYhMuBw6cyQK8Eoxq9jCg0DdBrt9N0FhmwRItlv+hmHBs6mqW44DjQOFx0sCHJmGf4Fabp13VRD0wJaqJKdLYkTjvUYbOmAz8vVtMIOaXhP2FIqthQltGPDNSkc3Rd/KHbUvpH23fddfbeEL/nWlm+3YimKpk6A6Ktq7szyo3l1nQQ/dbawbL8p4zPKr8PZ3GOdY8AAAAASUVORK5CYII=" alt=""></i><span class="van-tabbar-item__text">我的</span></div>
+<div class="van-tabbar-item van-tabbar-item--active" data-view="home"><i class="van-tabbar-item__icon"><img class="van-tabbar-item__image" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABgAAAAYCAYAAADgdz34AAAACXBIWXMAAAsTAAALEwEAmpwYAAAAAXNSR0IArs4c6QAAAARnQU1BAACxjwv8YQUAAAAOdEVYdFNvZnR3YXJlAEZpZ21hnrGWYwAAAzNJREFUeAG1VbFuE0EQndm91Em+IPcHcU2ViIYGyYiGiiREQrQpKGiIoQSJBCgoY6CgQXH4AZI0lJD8gfkDVxSxd4c3M3fnOLEiQ5Szzrfem503773ZNdENXzxrYKsjZQxyKMQHP5/z1qzrZgK49eqslYZFT4SXshAlomNJdO+kw4NrA6y8lpWR0H5OsqjJ7c4AEepL5lWA9K9aH656efuNrDHLYWRajIEp4IfdWBWZlwIkU+n+C+DOW9mOJF3kRWLBTQIPGGOOOqcggUqA/Gp1Ru1/Arj7TnYiSycgK5JY5Z4cSZE92Fx983yMsdd6KdvTck140N6TBfpDOyKynohFMnGC6GZsZslwWfXPcm6MdSkhljAp3EGHvZgK8OCDlClQL2dpIVBNFIw561hBFADxuQEkEjGzyUF9DiFdgGxMAKzvSXk2pEO8L5N3Sp1cqkTGBI+6g0iBlBUuTsrIgdk7jU9QjbZxnx99luU0pAO8KOsqQJ90USMRWQJOedymQh5bg1xoYX32Mb1acKYDmFU6IXHnshHjHCwPq7hctQO8phGmVR5hn1CmpLqqRLpeX0INFLVbYHILPxfQGQ+xYkX5eZB9IAp7aeSLVQrtLEuKBfptRoGlC25md8Hjm0g8akze/ChdAK+5TGI4jaE6bnw5Z7B1EVd+eB3WIDlt/HhWdDVvUQMU2EhJC0eU9nktjmdQJhUzk0HcB2wWQzeplIl2GljNRWnyNu2km8Y1MVnYEbzPgqlxhKpPbCpzG88lA46VhNlBdJnkxJcAtGr2hNBBq3ajzVzI+mWTV+vY++9HxxLjPgi69oGdYfZ6pJjCwI1zMppbcBBZVWbg5I6fK+JAUXOo3xuImazSkYxjxxKh5FC3qEviOulCB5lYFVLFWAtJGmxZbDCiKRLF4E1vKiFK3dIDzuiomReu4IwlZN0jVVvrxtRTVqZIFCLNS+Wr0jTJshXlbCYJgKjrztXesPYwICtmcBlA6BRCtL15vEe50lW9ePxJvqfmrMGpa0cJm5rWg77hNPz38IxPx9Kfu55+lV3ELdsmSvbfS/W47sSc/KyxsyhVT2nGAzw6vSdjgBu//gL+SjAQGK4PpQAAAABJRU5ErkJggg==" alt=""></i><span class="van-tabbar-item__text">首页</span></div><div class="van-tabbar-item" data-view="anwang"><i class="van-tabbar-item__icon"><img class="van-tabbar-item__image" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABgAAAAYCAYAAADgdz34AAAACXBIWXMAAAsTAAALEwEAmpwYAAAAAXNSR0IArs4c6QAAAARnQU1BAACxjwv8YQUAAAAOdEVYdFNvZnR3YXJlAEZpZ21hnrGWYwAAAnNJREFUeAGtVUty00AQ7Z4ZS06xkW8gliShkE+As6EKuwrsE2BOEHOCJCcINyCcwHwq9jLmBDYkkKXFCdCG0seRmhnJMpKRbDlFL2ype/q9Vs/rGYSKNpySodW8LhCYIWezF/v6hyp5WGXReOqakcaGCGSlPgK86Bzor7flbiVQ4KThlXw012OKJAi0N70mOmX5DO4JnlRHfV33h5swNhKotpSBr4ygNfrhnZeFS1t0eeP2EfHdEmRCQO8Bwlmw4I4QYDIEU8ZP0gL8gB72mnv2Oo6AUmo8Xj7Z7cP60VrUVj/jW3dCEc7Vs1bDgfwbrMMUtkj1Xn5aqhgDSizyuPG3HnhVtKaQgGrUzbwaagYKCUSY9Rufr93WVgJVPSA7zvqE8Cworq6Vfec8n/cPgaq0SJZFiWotMsy3hai7rqgcgV7z3kKRLGXi+NY/yYJrWlA8HwSDbKtyMh199+awWfe2nN4JSkKZWbr5MjZp7yfKWxHkdP8fzA/0hjpCVnMQ95PADiPaeoBtMo5oybLPNeGpmTiNv2B55qj2OO2DeiORpWfsCq4m+dO3313B+TDFiglGN+6FnJRYEYJYcwGhdZ92xbl010eWqI5x7C5VhC/TRYsotGDBZ7C7Oc8OtRly9iR1RBENmDxPzJwiOHvaaWozuR/OLuhyfVJUBFbGZ7Dnj+QJKGWV+tJbizA50Krjw9fh9JeRLZYi+hi3yPfdnlyQtsWKNzmKvsAOxgVeCVG3MuBnncd7pzFBr9lwgsA9Wn6J/aC2kG3DnfaB3eFPdUeo/BRc+csvnGlgoRZNoZrFkiwKlF44aqMvr90zqGAo+Lws9gcmyPiMgOJhcAAAAABJRU5ErkJggg==" alt=""></i><span class="van-tabbar-item__text">暗网</span></div><div class="van-tabbar-item" data-view="shorts"><i class="van-tabbar-item__icon"><img class="van-tabbar-item__image" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABgAAAAYCAYAAADgdz34AAAACXBIWXMAAAsTAAALEwEAmpwYAAAAAXNSR0IArs4c6QAAAARnQU1BAACxjwv8YQUAAAAOdEVYdFNvZnR3YXJlAEZpZ21hnrGWYwAAAnNJREFUeAGtVUty00AQ7Z4ZS06xkW8gliShkE+As6EKuwrsE2BOEHOCJCcINyCcwHwq9jLmBDYkkKXFCdCG0seRmhnJMpKRbDlFL2ype/q9Vs/rGYSKNpySodW8LhCYIWezF/v6hyp5WGXReOqakcaGCGSlPgK86Bzor7flbiVQ4KThlXw012OKJAi0N70mOmX5DO4JnlRHfV33h5swNhKotpSBr4ygNfrhnZeFS1t0eeP2EfHdEmRCQO8Bwlmw4I4QYDIEU8ZP0gL8gB72mnv2Oo6AUmo8Xj7Z7cP60VrUVj/jW3dCEc7Vs1bDgfwbrMMUtkj1Xn5aqhgDSizyuPG3HnhVtKaQgGrUzbwaagYKCUSY9Rufr93WVgJVPSA7zvqE8Cworq6Vfec8n/cPgaq0SJZFiWotMsy3hai7rqgcgV7z3kKRLGXi+NY/yYJrWlA8HwSDbKtyMh199+awWfe2nN4JSkKZWbr5MjZp7yfKWxHkdP8fzA/0hjpCVnMQ95PADiPaeoBtMo5oybLPNeGpmTiNv2B55qj2OO2DeiORpWfsCq4m+dO3313B+TDFiglGN+6FnJRYEYJYcwGhdZ92xbl010eWqI5x7C5VhC/TRYsotGDBZ7C7Oc8OtRly9iR1RBENmDxPzJwiOHvaaWozuR/OLuhyfVJUBFbGZ7Dnj+QJKGWV+tJbizA50Krjw9fh9JeRLZYi+hi3yPfdnlyQtsWKNzmKvsAOxgVeCVG3MuBnncd7pzFBr9lwgsA9Wn6J/aC2kG3DnfaB3eFPdUeo/BRc+csvnGlgoRZNoZrFkiwKlF44aqMvr90zqGAo+Lws9gcmyPiMgOJhcAAAAABJRU5ErkJggg==" alt=""></i><span class="van-tabbar-item__text">短视频</span></div><div class="van-tabbar-item" data-view="galleries"><i class="van-tabbar-item__icon"><img class="van-tabbar-item__image" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABgAAAAYCAYAAADgdz34AAAACXBIWXMAAAsTAAALEwEAmpwYAAAAAXNSR0IArs4c6QAAAARnQU1BAACxjwv8YQUAAAAOdEVYdFNvZnR3YXJlAEZpZ21hnrGWYwAAA/hJREFUeAGlVTFvHEUUfm9md88WBeuSyktL44uERDrbokEU6ExFRc5IUObORYSocgGJCAXhiCYNkh0ahBC6NFCk8VFRcv4D+FIgucOpOHM78/jemw2JnTvHUk7am9nZ2e9775vvvWW65K89kNK50CHyqzHS4XjADy7zHl9m09XbUrHIMERqB2GJUTiK7B8O/PZLE2zsSjU7lQMRWgUuRSFSghBBJPE+k9tBNieL3ncXgb8DcK7pIHO86h2xd8KehR3e8h5zx12EOLwI40KCSDQEaJXAESuzOMfikXea60jr7c9ldxHGQone/Va6kGIvScKjmsJ9CnE8DTnkqCuKXCGHmyFKhUPXPa9Dqsl5nGwRQcbSCwgPhzt5uMOb5x5P9A+HP0ImfzIyJIl9LPXP48yVqKPaO17zSYKSFvxcnJV6Lgx47/na3D3zFrNW7CRwIWhfwklzSQqXlwiAlEQDefOL2cYLCT64J5XzrufMLfhDdGVG7XkE5Gk9BYIDtyyy3oUE3T0pfUEH6pzGLWZLAD33omblvHQV3OzrbG/nrS/POup8BrsArTzCVnDYUDRCzDvv35Obz4K3GIHYXpWnsWza2796+6lUZ2z60b4cwZaVWjMIfIFRIqFqhcyKxBNU9KgO0sH81aAtQ9eTlSU8qXLs+f0zt3mG4OPvpYvBfG+A2hZsVDJrEZJaRANoYGT7QrMvXbgHQzbllRFayP91kDm6hugmEmhbedUdulk1jOqUgGywjn1U1zWyyUySiLnnjCRgxBqo2s65b+plq4uBEfR/QEMjWkeEj7/bdiPUQTklKqfTRG7D6VMppwDStek/FlpaO83o+C5P3v5aSlbziVNjDEyinR9lHwF+qHpPPV05PqY2FNlTOWpcswB9kU4d0r2uz1RzaId7jIx1zIWvvPFa7Iq460FEvdsxFyHV95qqpeWa1paWaNwqWIocFwJsZcIt9I50ocAwLnld02fERSaUZ/T3X3d4jMJc0/Kxhhip5z4dwvNMK8CHLaFyRhs/fcLjlqfHBg6SVt6Q5MIGnhPbmq3bc17K+VCDRaBttA1y8C8wV9xXWzwBwSj53Q7VqrbI6ShFrmApE70U/Mm88IT1lEnh41jPTlsGa/1owDk9MIlOHW0Be2yFggj6qOjC0W/IAi8KYVQSWjJgoUYaSpE3xMtuhPNuWwcga4CDhz2+ZQR3t/hkmWkTN2i/NMlfoSrL6VDPwaLPSWXQM0mSKUnenFGukjEVQo9cFlTuRyjtwa8Af66Sn/3dGEp79q/8gW+vOkfMPYHUNZSco3Ohxlknv1x3K/NwFn5w7mzx+MbPcgvfZIuiubRramumGt2TQY4po/iOFuH8B0JH5EcuHmLPAAAAAElFTkSuQmCC" alt=""></i><span class="van-tabbar-item__text">图集</span></div><div class="van-tabbar-item" data-view="community"><i class="van-tabbar-item__icon"><img class="van-tabbar-item__image" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABgAAAAYCAYAAADgdz34AAAACXBIWXMAAAsTAAALEwEAmpwYAAAAAXNSR0IArs4c6QAAAARnQU1BAACxjwv8YQUAAAAOdEVYdFNvZnR3YXJlAEZpZ21hnrGWYwAAAzVJREFUeAHdVT1vE0EQndm1pZThF+QaJJQmLuh9KUChwnR0dsoIREKBECBiW7SIBAoonVQgGgcaEE0cRAtx/kHyD9wFxb4d3sz6EpvISSQEBSft3e3Xe292Z98S/eWHJ3WkazId+rQsQrUsSJIJUQjcCUIb35/yJv0JwcKaJH2h7RBoBoCcZSQgoSCMQpQF2kPffLfBPTrncb83VADOjrY9S+IdsWMhh1HeE3sneSl5L20dX2rI9Gw9tC8/ltKFCLIi1QGaOMdk4IhRibzVWaxgFjOXrz6TVKMosOwVvfyYXZX6uQSeKTXQvKh6JSICsGhEnPfhf0XnoHVXI2SSxpUn/XQiQeWNKqcZD0QsA8UoMCjWIzBeSmpROJozUUJ7x2IKheooZmG0MoUygMJIDdnDJGDdXdYw8EVaCf7BCcV0vMkKTkG7JZ0Ywbsl3sfAns+VA9P+VbEniygq1Y22ZTowlZ6SkfG9iQSmlvklBptC50ymeAOOoEYyJMVYy6Sip5s2x/pD90yCqQKtY+CBgkMhRyJs8FBhXjxz5+vDeODQX4mZhlXKXPNMgo1F7uEEzxuJj6pO1BMNl68zcHRLx6fPpV5AYtgysjSRtvtjK0ITntuaUQh9QFSTICWc3h72uqtW8fFuVH79hVRxyNdhId1+n5rfHnGH/vUzMYJaS1IJVEWupoNASUB6ZjGCbnZIza3740txYYKVlkwfFqgNc0szYgl4ZQCHuZE5qqAtoI2osbXEtqHX1o5K7IpzX5ZPu+wYwcpbSY7gosBLsOa5c+oXborzFiSSGJkRbW7d4UWdu7AuOk8BFz+PRDeeRY5ayIhkaHBqauJjWnKsW+pS/Gr6Sq3yOjM/gm00UMqBZFvt/hTBg/dSA+DQ6ISiVedglppmdFbXPktfbXerFSzrp3u8g6zeQV8CQ2mdIoAbVqNDmrmZNQ7zn/U8RBswezhx0xjhJfczWBSY90HnY275xispjxEApKwA8BU6Jsr9heJ9YIpdvIDc0D7sS2yXDZZ3N18+ClSxNn012pIMoEx3SC1UgTGYM3XQEFNBQkwKEY53J4Bwm6pV60SzbbQeGLiqwr1C/8XzC2FcYhDoE6y0AAAAAElFTkSuQmCC" alt=""></i><span class="van-tabbar-item__text">社区</span></div><div class="van-tabbar-item" data-view="mine"><i class="van-tabbar-item__icon"><img class="van-tabbar-item__image" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABgAAAAYCAYAAADgdz34AAAACXBIWXMAAAsTAAALEwEAmpwYAAAAAXNSR0IArs4c6QAAAARnQU1BAACxjwv8YQUAAAAOdEVYdFNvZnR3YXJlAEZpZ21hnrGWYwAAAr5JREFUeAGtVM1OU0EU/s7cS1i4oDyB15ho4sa+AfAE1p0LE0tC0B3FjTEaW98AVrpRVDSaGAMrlhJ37uwb2DewLkggzMzhO3NpQ0PpT+Ck0zszd+75zvnON0cwpVVbWvBReP75Y+DwAO3OhnQvOu8wrTk8Uug+VPfF4efsNSyMPj6l5QLJ+JUT0UwUmaB6pQAuOQcyp8I5hzaqDa1cHYBA3WkGBiRO5vwctq4OQKOY4zILDlEhZu3Oq/j31nOtXR7AlY57IKkWCQhFPqM7t19GvflC7/XO55jSHMlXyshqgJhSEg2JNq6ZCws/I2H+Uhm4ssBlJk52Mys234mpKmWT6dgMHrzRxaOIZlDcZcTzIcbXe2tZK5co0eKiM/PIJDZ9kHUCNrlLyWrVU8oXAtS3tHLksRMVC6Z5cBKZt55Nmc6VE/7LDBe/W9Lh7vKwQM8B0NE+06wav3SiGRIIleL6FBmarVgFeHjBCBsAWNnWZgh0LqVzy980marqYh/AomBBFanQo3Uy8JbR1svQWCwSTKAPBznWd1ddv5k5Vthow6mKRoZ/FuDJti5SCkVkVRMNEZ1PK3KOV8fQ001LFFKhwU8GQKcFyUgyo1CM+M1hH7jcJepUTinMJ6QoObZLr4lhI3hoj2fwlaQiI4dtwo8hqX/RZnP8S/3F6lpe/aF9ntKt8XJZqy57EtCdCMDn+MXvumWnTHWor34OjbOHH77TJvev07GUzU46e+vSHgUwkN/T79okRS0TiY+sM/XPX5vzNuW7GFWLENPdg6cYWO76j8fycWKAxo5WMo8/dFD0AAILyQfsWQ7trTvfVuUGxthAs9u4L12qbombnZwNLCPRNkhLGqmRJfLRRsASJrChEnj2VYvjHGukpWbZkA01Wrj+H0LcfL+ctTChjbuIaHxhd3So+EN03i6npjaVnQD65DOFytTQkgAAAABJRU5ErkJggg==" alt=""></i><span class="van-tabbar-item__text">我的</span></div>
       </div>
     </div>
   </div>
@@ -243,9 +247,18 @@ function esc(s) {
     ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
 }
 
-let curView = "home", curTab = 0, curSort = "new", curPage = 0;
+let curView = "home", curTab = 0, curSort = "new", curPage = 0, curAnwangSec = "";
 let searchResults = null;
 const PAGE = 60;
+function sectionKey() {
+  if (searchResults) return "search";
+  if (curView === "home") return "home:" + curTab;
+  if (curView === "anwang") return "anwang:" + (curAnwangSec || "all");
+  return curView;
+}
+function pageMap() { try { return JSON.parse(localStorage.getItem("lys_pages") || "{}"); } catch (e) { return {}; } }
+function savePageNum(k, p) { const m = pageMap(); m[k] = p; try { localStorage.setItem("lys_pages", JSON.stringify(m)); } catch (e) {} }
+function savedPageNum(k) { return pageMap()[k] | 0; }
 const grid = document.getElementById("grid");
 const catBar = document.getElementById("catBar");
 const sortBar = document.getElementById("sortBar");
@@ -258,7 +271,14 @@ function sortedVids() {
   if (searchResults) vids = vidsFor(searchResults);
   else if (curView === "home") vids = vidsFor(DATA.tabs[curTab] ? DATA.tabs[curTab].ids : []);
   else if (curView === "shorts") vids = vidsFor(DATA.shorts);
-  else if (curView === "anwang") vids = vidsFor(DATA.anwang);
+  else if (curView === "anwang") {
+    let ids = DATA.anwang;
+    if (curAnwangSec) {
+      const sec = (DATA.anwangSections || []).find((s) => s.name === curAnwangSec);
+      ids = sec ? sec.ids : [];
+    }
+    vids = vidsFor(ids);
+  }
   else if (curView === "community") vids = vidsFor(DATA.community);
   else vids = [];
   if ((curView === "home" || curView === "anwang") && curSort === "hot") vids.sort((a, b) => b.n - a.n);
@@ -281,82 +301,87 @@ function cardHTML(v) {
 }
 
 function renderGrid() {
-  curPage = 0;
   grid.innerHTML = "";
+  hidePager();
   if (curView === "mine") { renderMine(); return; }
-  if (curView === "galleries") { renderGalleries(); return; }
-  if (curView === "community") { renderCommunity(); return; }
-  appendPage(true);
-}
-function appendPage(reset) {
-  const vids = sortedVids();
-  const start = reset ? 0 : curPage * PAGE;
-  const slice = vids.slice(start, start + PAGE);
-  if (reset) grid.innerHTML = "";
+  let list, mode;
+  if (searchResults) { list = vidsFor(searchResults); mode = "video"; }
+  else if (curView === "home" || curView === "anwang" || curView === "shorts") { list = sortedVids(); mode = "video"; }
+  else if (curView === "galleries") { list = DATA.galleries; mode = "gallery"; }
+  else if (curView === "community") { list = vidsFor(DATA.community); mode = "comm"; }
+  else { list = []; mode = "video"; }
+  const total = list.length;
+  const pages = Math.max(1, Math.ceil(total / PAGE));
+  let p = savedPageNum(sectionKey());
+  if (p >= pages) p = pages - 1;
+  if (p < 0) p = 0;
+  curPage = p;
+  const slice = list.slice(curPage * PAGE, curPage * PAGE + PAGE);
   const frag = document.createDocumentFragment();
   for (const v of slice) {
-    const card = document.createElement("div");
-    card.innerHTML = cardHTML(v);
-    const el = card.firstChild;
-    const img = el.querySelector("img");
-    img.src = U(v.c);
-    img.onerror = async () => { img.src = await decodeCover(U(v.c)); };
-    el.onclick = () => openVideo(v, vids);
+    let el;
+    if (mode === "video") {
+      const card = document.createElement("div");
+      card.innerHTML = cardHTML(v);
+      el = card.firstChild;
+      bindCover(el.querySelector("img"), v.c);
+      el.onclick = () => openVideo(v, list);
+    } else if (mode === "gallery") {
+      const card = document.createElement("div");
+      card.innerHTML = '<a class="item" href="javascript:void(0)" data-id="' + v.i + '">' +
+        '<div class="img" style="position:relative;">' +
+          '<img src="" alt="" style="width:100%;height:25.333vw;object-fit:cover;border-radius:1.333vw;display:block;">' +
+          '<div class="imgbtm"><span>图集 · ' + fmtCount(v.n) + '看</span><span></span></div>' +
+        '</div>' +
+        '<div class="content mt-5 mb-5"><div class="tit c000 one-ellipsis fz13" style="padding:0 1.867vw;">' + esc(v.t) + '</div></div></a>';
+      el = card.firstChild;
+      bindCover(el.querySelector("img"), v.c);
+      el.onclick = () => openVideo(v, list);
+    } else {
+      const row = document.createElement("div");
+      row.className = "comm-row";
+      row.innerHTML = '<img class="comm-cov" src="" alt="">' +
+        '<div style="flex:1;min-width:0;"><div class="comm-tit">' + esc(v.t) + '</div>' +
+        '<div class="comm-meta">' + fmtCount(v.n) + '次播放 · ' + fmtTime(v.p) + (v.u ? ' · ' + esc(v.u) : '') + '</div></div>';
+      el = row;
+      bindCover(row.querySelector("img"), v.c);
+      row.onclick = () => openVideo(v, list);
+    }
     frag.appendChild(el);
   }
   grid.appendChild(frag);
-  curPage++;
-  let more = document.getElementById("loadMore");
-  const total = vids.length;
-  if (curPage * PAGE < total) {
-    if (!more) {
-      more = document.createElement("button");
-      more.id = "loadMore"; more.className = "load-more";
-      more.onclick = () => appendPage(false);
-      grid.parentNode.appendChild(more);
-    }
-    more.textContent = "加载更多（还有 " + fmtCount(total - curPage * PAGE) + " 条）";
-    more.style.display = "block";
-  } else if (more) more.style.display = "none";
+  drawPager(pages, total);
 }
-
-function renderGalleries() {
-  const gs = DATA.galleries;
-  const frag = document.createDocumentFragment();
-  for (const g of gs) {
-    const card = document.createElement("div");
-    card.innerHTML = '<a class="item" href="javascript:void(0)" data-id="' + g.i + '">' +
-      '<div class="img" style="position:relative;">' +
-        '<img src="" alt="" style="width:100%;height:25.333vw;object-fit:cover;border-radius:1.333vw;display:block;">' +
-        '<div class="imgbtm"><span>图集 · ' + fmtCount(g.n) + '看</span><span></span></div>' +
-      '</div>' +
-      '<div class="content mt-5 mb-5"><div class="tit c000 one-ellipsis fz13" style="padding:0 1.867vw;">' + esc(g.t) + '</div></div></a>';
-    const img = card.querySelector("img");
-    img.src = U(g.c);
-    img.onerror = async () => { img.src = await decodeCover(U(g.c)); };
-    card.firstChild.onclick = () => openVideo(g, gs);
-    frag.appendChild(card.firstChild);
+function bindCover(img, path) {
+  if (!img) return;
+  img.src = U(path);
+  img.onerror = async () => { img.src = await decodeCover(U(path)); };
+}
+function drawPager(pages, total) {
+  let bar = document.getElementById("pagerBar");
+  if (!bar) {
+    bar = document.createElement("div");
+    bar.id = "pagerBar"; bar.className = "pager-bar";
+    grid.parentNode.insertBefore(bar, grid.nextSibling);
   }
-  grid.appendChild(frag);
+  if (pages <= 1) { bar.style.display = "none"; return; }
+  bar.style.display = "flex";
+  bar.innerHTML = "";
+  const prev = document.createElement("button");
+  prev.className = "pager-btn"; prev.textContent = "‹ 上一页";
+  prev.disabled = curPage <= 0;
+  prev.onclick = () => gotoPage(curPage - 1);
+  const info = document.createElement("span");
+  info.className = "pager-info";
+  info.textContent = "第 " + (curPage + 1) + " / " + pages + " 页 · 共 " + fmtCount(total) + " 条";
+  const next = document.createElement("button");
+  next.className = "pager-btn"; next.textContent = "下一页 ›";
+  next.disabled = curPage >= pages - 1;
+  next.onclick = () => gotoPage(curPage + 1);
+  bar.appendChild(prev); bar.appendChild(info); bar.appendChild(next);
 }
-
-function renderCommunity() {
-  const vids = vidsFor(DATA.community);
-  const frag = document.createDocumentFragment();
-  for (const v of vids) {
-    const row = document.createElement("div");
-    row.className = "comm-row";
-    row.innerHTML = '<img class="comm-cov" src="" alt="">' +
-      '<div style="flex:1;min-width:0;"><div class="comm-tit">' + esc(v.t) + '</div>' +
-      '<div class="comm-meta">' + fmtCount(v.n) + '次播放 · ' + fmtTime(v.p) + (v.u ? ' · ' + esc(v.u) : '') + '</div></div>';
-    const img = row.querySelector("img");
-    img.src = U(v.c);
-    img.onerror = async () => { img.src = await decodeCover(U(v.c)); };
-    row.onclick = () => openVideo(v, vids);
-    frag.appendChild(row);
-  }
-  grid.appendChild(frag);
-}
+function hidePager() { const bar = document.getElementById("pagerBar"); if (bar) bar.style.display = "none"; }
+function gotoPage(p) { savePageNum(sectionKey(), p); renderGrid(); window.scrollTo({ top: 0, behavior: "smooth" }); }
 
 function renderMine() {
   const total = Object.keys(DATA.videos).length;
@@ -379,15 +404,31 @@ function renderMine() {
 
 function renderCats() {
   catBar.innerHTML = "";
-  if (curView !== "home") { catBar.style.display = "none"; sortBar.style.display = "none"; return; }
-  catBar.style.display = "flex";
-  DATA.tabs.forEach((t, k) => {
-    const chip = document.createElement("span");
-    chip.className = "cat-chip" + (k === curTab ? " on" : "");
-    chip.textContent = t.name + " (" + fmtCount(t.ids.length) + ")";
-    chip.onclick = () => { curTab = k; curSort = "new"; renderCats(); renderSorts(); renderGrid(); };
-    catBar.appendChild(chip);
-  });
+  if (curView === "home") {
+    catBar.style.display = "flex";
+    DATA.tabs.forEach((t, k) => {
+      const chip = document.createElement("span");
+      chip.className = "cat-chip" + (k === curTab ? " on" : "");
+      chip.textContent = t.name + " (" + fmtCount(t.ids.length) + ")";
+      chip.onclick = () => { curTab = k; curSort = "new"; renderCats(); renderSorts(); renderGrid(); };
+      catBar.appendChild(chip);
+    });
+    return;
+  }
+  if (curView === "anwang") {
+    catBar.style.display = "flex";
+    const chips = [{ name: "全部", id: "", count: DATA.anwang.length }]
+      .concat((DATA.anwangSections || []).map((s) => ({ name: s.name, id: s.name, count: s.ids.length })));
+    for (const c of chips) {
+      const chip = document.createElement("span");
+      chip.className = "cat-chip" + ((curAnwangSec || "") === c.id ? " on" : "");
+      chip.textContent = c.name + " (" + fmtCount(c.count) + ")";
+      chip.onclick = () => { curAnwangSec = c.id; renderCats(); renderGrid(); };
+      catBar.appendChild(chip);
+    }
+    return;
+  }
+  catBar.style.display = "none";
 }
 function renderSorts() {
   sortBar.innerHTML = "";
